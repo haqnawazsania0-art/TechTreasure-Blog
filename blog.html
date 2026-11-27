@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechTreasure Blog - Blog</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero" style="padding-bottom: 20px;">
+    <h1 class="glitch">THE BLOG</h1>
+    <p class="tagline">Fresh posts from the digital frontier</p>
+  </header>
+
+  <section class="section">
+    <div class="filters">
+      <button class="btn active" onclick="filterPosts('all', this)">All</button>
+      <button class="btn" onclick="filterPosts('coding', this)">Coding</button>
+      <button class="btn" onclick="filterPosts('gadgets', this)">Gadgets</button>
+      <button class="btn" onclick="filterPosts('security', this)">Security</button>
+    </div>
+
+    <div class="cards">
+      <div class="card post" data-cat="coding">
+        <span class="tag">Coding</span>
+        <h3>Why Git Matters</h3>
+        <p class="date">Nov 20, 2026</p>
+        <p>Git tracks every change you make, so you can go back in time when something breaks.</p>
+      </div>
+      <div class="card post" data-cat="coding">
+        <span class="tag">Coding</span>
+        <h3>My First Website</h3>
+        <p class="date">Nov 22, 2026</p>
+        <p>Building a site with HTML and CSS is easier than it looks. Start with one heading!</p>
+      </div>
+      <div class="card post" data-cat="gadgets">
+        <span class="tag">Gadgets</span>
+        <h3>Top 5 Budget Laptops</h3>
+        <p class="date">Nov 23, 2026</p>
+        <p>You do not need to spend a fortune to get a laptop that handles coding and study.</p>
+      </div>
+      <div class="card post" data-cat="gadgets">
+        <span class="tag">Gadgets</span>
+        <h3>Smartwatch or Fitness Band?</h3>
+        <p class="date">Nov 24, 2026</p>
+        <p>We compare battery life, features and price to help you pick the right one.</p>
+      </div>
+      <div class="card post" data-cat="security">
+        <span class="tag">Security</span>
+        <h3>Strong Passwords Made Easy</h3>
+        <p class="date">Nov 25, 2026</p>
+        <p>Long passphrases beat short complicated ones. Here is how to make one you can remember.</p>
+      </div>
+      <div class="card post" data-cat="security">
+        <span class="tag">Security</span>
+        <h3>Spot a Phishing Email</h3>
+        <p class="date">Nov 26, 2026</p>
+        <p>Check the sender, hover over links and never share your password by email.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Join the Newsletter</h2>
+    <form class="subscribe" onsubmit="return thanks()">
+      <input type="email" id="email" placeholder="your@email.com" required>
+      <button class="btn" type="submit" style="margin-top:0;">Subscribe</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 TechTreasure Blog | Built with HTML, CSS and Git</p>
+  </footer>
+
+  <script>
+    function filterPosts(cat, btn) {
+      document.querySelectorAll(".filters .btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      document.querySelectorAll(".post").forEach(function (p) {
+        p.style.display = (cat === "all" || p.getAttribute("data-cat") === cat) ? "block" : "none";
+      });
+    }
+    function thanks() {
+      alert("Thanks for subscribing, " + document.getElementById("email").value + "!");
+      return false;
+    }
+  </script>
+</body>
+</html>
