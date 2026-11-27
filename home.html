@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechTreasure Blog - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="hero">
+    <h1 class="glitch">TECHTREASURE</h1>
+    <p class="tagline"><span id="typing"></span><span class="cursor">|</span></p>
+    <a href="blog.html" class="btn">Read the Blog</a>
+  </header>
+
+  <section class="section">
+    <div class="stats">
+      <div class="stat"><strong data-target="50">0</strong>Articles</div>
+      <div class="stat"><strong data-target="120">0</strong>Tech Tips</div>
+      <div class="stat"><strong data-target="1000">0</strong>Readers</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>What You Will Find Here</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">&#128187;</div>
+        <h3>Coding Guides</h3>
+        <p>Beginner-friendly tutorials on HTML, CSS, Git and more.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128241;</div>
+        <h3>Gadget Reviews</h3>
+        <p>Honest looks at phones, laptops and the latest tech gear.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#128274;</div>
+        <h3>Stay Secure</h3>
+        <p>Simple tips to protect your accounts and your data online.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Tech Tip Generator</h2>
+    <button class="btn" onclick="newTip()">&#9889; Give me a tip</button>
+    <div class="tip-box" id="tip">Click the button to get a random tech tip!</div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 TechTreasure Blog | Built with HTML, CSS and Git</p>
+  </footer>
+
+  <script>
+    // Typing effect
+    var words = ["Tech tips for everyone.", "Gadgets, gear and gigabytes.", "Learn to code, one commit at a time."];
+    var w = 0, c = 0, del = false;
+    function type() {
+      var word = words[w];
+      document.getElementById("typing").textContent = word.substring(0, c);
+      if (!del && c < word.length) { c++; setTimeout(type, 70); }
+      else if (!del) { del = true; setTimeout(type, 1500); }
+      else if (c > 0) { c--; setTimeout(type, 35); }
+      else { del = false; w = (w + 1) % words.length; setTimeout(type, 300); }
+    }
+    type();
+
+    // Counting numbers
+    document.querySelectorAll("[data-target]").forEach(function (el) {
+      var target = +el.getAttribute("data-target");
+      var n = 0;
+      var step = Math.max(1, Math.ceil(target / 60));
+      var timer = setInterval(function () {
+        n += step;
+        if (n >= target) { n = target; clearInterval(timer); }
+        el.textContent = n + "+";
+      }, 30);
+    });
+
+    // Random tips
+    var tips = [
+      "Commit small and commit often. It makes mistakes easy to undo.",
+      "Use a password manager instead of reusing passwords.",
+      "Restart your device first. It fixes more problems than you think.",
+      "Write commit messages that explain WHY, not just what.",
+      "Back up important files in two different places.",
+      "Learn keyboard shortcuts. Ctrl+Z will save your life."
+    ];
+    function newTip() {
+      document.getElementById("tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+    }
+  </script>
+</body>
+</html>
