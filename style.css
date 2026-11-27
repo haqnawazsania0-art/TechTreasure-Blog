@@ -72,3 +72,14 @@ footer {
   text-align: center; padding: 30px; margin-top: 40px;
   border-top: 2px solid #ff2a6d; color: #8a7fa8;
 }
+
+nav {
+  position: sticky; top: 0; z-index: 10; text-align: center;
+  background: #1a0536; padding: 15px;
+  border-bottom: 2px solid #ff2a6d; box-shadow: 0 0 15px #ff2a6d;
+}
+nav a {
+  color: #05d9e8; text-decoration: none; margin: 0 22px;
+  font-weight: bold; letter-spacing: 1px; transition: 0.3s;
+}
+nav a:hover { color: #ff2a6d; text-shadow: 0 0 10px #ff2a6d; }
